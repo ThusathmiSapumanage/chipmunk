@@ -23,7 +23,7 @@ from pathlib import Path
 # do not rename
 async def custom_site():
     import embed
-    platform.document.body.style.background = "#7f7f7f"
+    platform.document.body.style.background = "#0a1a33"
 
     platform.window.transfer.hidden = true
     platform.window.canvas.style.visibility = "visible"
@@ -70,7 +70,7 @@ async def custom_site():
         __import__(__name__).__file__ = main
 
         # now make a prompt
-        msg  = "Ready to start ! Please click/touch page"
+        msg  = "click to start"
         platform.window.infobox.innerText = msg
         print("\n"*4, f"    * Waiting for media user engagement. {msg} *" , "\n"*4)
 
@@ -178,7 +178,7 @@ function show_infobox() {
 
 </script>
 
-    <title>chipmunk</title>
+    <title>Chipmunk's Birthday Grand Prix</title>
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -187,48 +187,89 @@ function show_infobox() {
     <meta name="apple-mobile-web-app-capable" content="yes"/>
 
 
-    <link rel="icon" type="image/png" href="favicon.png" sizes="16x16">
+    <link rel="icon" type="image/png" href="favicon.png">
 
     <style>
-        #status {
-            display: inline-block;
-            vertical-align: top;
-            margin-top: 20px;
-            margin-left: 30px;
-            font-weight: bold;
-            color: rgb(120, 120, 120);
+        body {
+            font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #0a1a33;
+            overflow: hidden;
         }
 
-        #progress {
-            height: 20px;
-            width: 300px;
+        /* faint car in the background while it loads */
+        body::before {
+            content: "";
+            position: fixed;
+            left: 50%;
+            top: 50%;
+            width: 46vmin;
+            height: 74vmin;
+            transform: translate(-50%, -50%) rotate(-18deg);
+            background: url("data:image/png;base64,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") center / contain no-repeat;
+            opacity: 0.10;
+            z-index: 0;
+            pointer-events: none;
         }
+
+        #transfer {
+            position: fixed;
+            left: 50%;
+            bottom: 18%;
+            transform: translateX(-50%);
+            z-index: 2;
+            width: 280px;
+        }
+        #status {
+            display: block;
+            margin: 0 0 10px 0;
+            font-size: 12px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: #6f86a6;
+        }
+        #progress {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 280px;
+            height: 4px;
+            border: none;
+            border-radius: 2px;
+            background: #16294a;
+        }
+        #progress::-webkit-progress-bar   { background: #16294a; border-radius: 2px; }
+        #progress::-webkit-progress-value { background: #00d2c3; border-radius: 2px; }
+        #progress::-moz-progress-bar      { background: #00d2c3; border-radius: 2px; }
 
         #infobox {
-            position: fixed; /* center relative to viewport */
-            background: green;
-            color: blue;
-            font-weight: bold;
-            padding: 12px 24px;
- /*           display: none; */
+            position: fixed;
+            background: transparent;
+            color: #9fb3cf;
+            font-size: 14px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            padding: 8px 16px;
             z-index: 999999;
+            cursor: pointer;
+            margin-top: 30vh;
+            animation: blink 1.8s ease-in-out infinite;
         }
+        @keyframes blink { 0%, 100% { opacity: .35; } 50% { opacity: 1; } }
+
         div.emscripten { text-align: center; }
         div.emscripten_border { border: 1px solid black; }
         div.thick_border { border: 4px solid black; }
 
         /* the canvas *must not* have any border or padding, or mouse coords will be wrong */
-        /* average size of droid screen 470dp x 320dp  */
         canvas.emscripten {
             border: 0px none;
             background-color: transparent;
             width: 100%;
             height: 100%;
             z-index: 5;
-
             padding: 0;
             margin: 0 auto;
-
             position: absolute;
             top: 0;
             bottom: 0;
@@ -236,43 +277,11 @@ function show_infobox() {
             right: 0;
         }
 
-        body {
-            font-family: arial;
-            margin: 0;
-            padding: none;
-            background-color:powderblue;
-        }
-
-        .topright{
-           position:absolute;
-           top:0px;
-           right:0px;
-        }
-
-        .bottomright {
-            position:absolute;
-            top: 40%;
-            right: 0px;
-        }
-
-        .center {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .trinfo{
-           position: relative;
-           right: 0px;
-           border: 1px solid black;
-        }
-
-        .framed{
-           position: relative;
-           top: 150px;
-           right: 10px;
-           border: 1px solid black;
-        }
+        .topright { position: absolute; top: 0px; right: 0px; }
+        .bottomright { position: absolute; top: 40%; right: 0px; }
+        .center { display: flex; align-items: center; justify-content: center; }
+        .trinfo { position: relative; right: 0px; border: 1px solid black; }
+        .framed { position: relative; top: 150px; right: 10px; border: 1px solid black; }
     </style>
 
     <script>
@@ -292,7 +301,7 @@ function show_infobox() {
 
     <div id="transfer" align=center>
 <!--        <div class="spinner" id='spinner'></div> -->
-        <div class="emscripten" id="status">Downloading...</div>
+        <div class="emscripten" id="status">Loading</div>
         <div class="emscripten">
             <progress value="0" max="100" id="progress"></progress>
         </div>
@@ -312,7 +321,7 @@ height="720px"
     oncontextmenu="event.preventDefault()" tabindex=1 hidden>
     </canvas>
 
-    <div id="infobox">Loading, please wait ...</div>
+    <div id="infobox"></div>
 
     <div id=html></div>
 
